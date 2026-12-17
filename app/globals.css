@@ -163,6 +163,104 @@ h1 {
 .signup-form button span { font-size: 25px; line-height: 0.8; }
 .form-feedback { margin: -5px 10px 0; font-size: 14px; font-weight: 700; }
 
+.success-content { width: 100%; text-align: center; }
+.success-content h1 { font-size: clamp(68px, 8vw, 112px); }
+.success-message { max-width: 620px; margin: 24px auto 0; font-size: clamp(22px, 3vw, 32px); font-weight: 700; line-height: 1.2; }
+.voucher-button {
+  display: flex;
+  width: min(100%, 480px);
+  min-height: 64px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 42px auto 0;
+  border: 2px solid #6e210f;
+  border-radius: 999px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  font-size: 19px;
+  font-weight: 700;
+}
+.voucher-button span { font-size: 25px; }
+.voucher-button:hover { background: rgb(110 33 15 / 12%); }
+
+.voucher-overlay {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  background: #f4f4f2;
+  padding: clamp(20px, 5vw, 48px);
+  animation: voucher-backdrop-in 220ms ease both;
+}
+.voucher-panel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
+  animation: voucher-slide-in 360ms cubic-bezier(.2,.75,.25,1) both;
+}
+.voucher-close {
+  position: absolute;
+  z-index: 1;
+  top: clamp(24px, 5vw, 46px);
+  right: clamp(24px, 7vw, 70px);
+  width: 42px;
+  height: 42px;
+  border: 0;
+  background: transparent;
+  color: #898989;
+  cursor: pointer;
+  font-size: 42px;
+  font-weight: 300;
+  line-height: 1;
+}
+.voucher-intro {
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  width: min(84%, 560px);
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.voucher-intro h2 {
+  margin: 0;
+  color: #080808;
+  font-family: var(--font-jost), Arial, Helvetica, sans-serif;
+  font-size: clamp(30px, 5vw, 42px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.voucher-intro p {
+  margin: 22px 0 0;
+  color: #666;
+  font-size: clamp(17px, 2.6vw, 22px);
+  line-height: 1.28;
+}
+.voucher-start {
+  position: absolute;
+  bottom: clamp(48px, 8vh, 90px);
+  left: 50%;
+  width: min(82%, 460px);
+  min-height: 70px;
+  transform: translateX(-50%);
+  border: 0;
+  border-radius: 999px;
+  background: var(--grabd-orange);
+  color: white;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 700;
+}
+.voucher-start:hover { background: #e73819; }
+@keyframes voucher-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes voucher-slide-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+.hero.is-joined .hero-content { justify-content: center; }
+.hero.is-joined .artwork { right: 50%; bottom: -10%; width: min(46%, 520px); transform: translateX(50%); }
+
 .policy-link {
   display: table;
   margin: 16px auto 0;
@@ -266,6 +364,18 @@ h1 {
   .signup-form button { font-size: 16px; }
   .policy-link { margin-top: 12px; font-size: 14px; }
   .artwork { position: relative; right: auto; bottom: auto; width: min(87%, 385px); margin: 30px auto 0; transform: none; }
+  .hero.is-joined .hero-content { display: flex; min-height: 0; flex: 1; align-items: center; justify-content: center; padding: 0 0 230px; }
+  .hero.is-joined .copy-block { width: 100%; }
+  .success-content h1 { font-size: clamp(62px, 16vw, 78px); line-height: 0.95; }
+  .success-message { max-width: 360px; margin-top: 22px; font-size: clamp(20px, 5.8vw, 26px); line-height: 1.2; }
+  .voucher-button { width: min(100%, 420px); min-height: 60px; margin-top: 42px; font-size: 17px; }
+  .hero.is-joined .artwork { position: absolute; right: auto; bottom: -5px; left: 50%; width: min(92%, 400px); margin: 0; transform: translateX(-50%); }
+  .voucher-overlay { padding: 30px; }
+  .voucher-close { top: 32px; right: 7%; }
+  .voucher-intro { top: 47%; width: 86%; }
+  .voucher-intro h2 { max-width: 360px; margin: 0 auto; font-size: clamp(30px, 8vw, 40px); }
+  .voucher-intro p { margin-top: 18px; font-size: clamp(16px, 4.4vw, 20px); }
+  .voucher-start { bottom: 7.5%; width: 82%; min-height: 66px; }
   .policy-note { right: 14px; bottom: 14px; left: 14px; justify-content: space-between; font-size: 12px; }
   .how-it-works { min-height: 100svh; padding: 52px 8% 56px; }
   .how-inner h2 { margin-bottom: 48px; font-size: clamp(34px, 9vw, 42px); }
@@ -274,6 +384,10 @@ h1 {
   .step-art img { width: min(100%, 190px); }
   .step-copy h3 { max-width: 360px; font-size: clamp(25px, 6.6vw, 30px); }
   .step-copy p { max-width: 320px; margin-top: 14px; font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
 @media (max-width: 370px) {
