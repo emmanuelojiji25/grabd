@@ -6,8 +6,6 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [joined, setJoined] = useState(false);
   const [policyOpen, setPolicyOpen] = useState(false);
-  const [howStep, setHowStep] = useState(0);
-
   const steps = [
     {
       image: "/images/grabd-train.svg",
@@ -19,13 +17,13 @@ export default function Home() {
       image: "/images/grabd-meal.svg",
       imageAlt: "Illustration of a takeaway meal and drink",
       title: "Choose a restaurant and order your meal",
-      description: "You’ll have a variety of restaurants to choose from inside or near your chosen station.",
+      description: "Choose from a variety of restaurants inside or near your chosen station.",
     },
     {
       image: "/images/grabd-takeaway-bag.svg",
       imageAlt: "Illustration of a Grab’d takeaway bag",
       title: "Collect at your coach door and enjoy!",
-      description: "Your order will be brought right to your coach door. Collect it and enjoy your journey.",
+      description: "Your order is delivered to your coach door, ready for you to collect and enjoy.",
     },
   ];
 
@@ -98,38 +96,18 @@ export default function Home() {
       <section className="how-it-works" aria-labelledby="how-title">
         <div className="how-inner">
           <h2 id="how-title">How it works</h2>
-          <div
-            className="progress-track"
-            role="progressbar"
-            aria-label="How it works progress"
-            aria-valuemin={1}
-            aria-valuemax={steps.length}
-            aria-valuenow={howStep + 1}
-          >
-            <span style={{ width: `${((howStep + 1) / steps.length) * 100}%` }} />
-          </div>
-
-          <div className="step-card" aria-live="polite">
-            <div className="step-art">
-              <img src={steps[howStep].image} alt={steps[howStep].imageAlt} />
-            </div>
-            <div className="step-copy">
-              <h3>{steps[howStep].title}</h3>
-              <p>{steps[howStep].description}</p>
-            </div>
-          </div>
-
-          <div className="step-controls">
-            {howStep > 0 && (
-              <button className="step-button back-button" type="button" onClick={() => setHowStep((step) => step - 1)}>
-                Back
-              </button>
-            )}
-            {howStep < steps.length - 1 && (
-              <button className="step-button next-button" type="button" onClick={() => setHowStep((step) => step + 1)}>
-                Next
-              </button>
-            )}
+          <div className="steps-list">
+            {steps.map((step) => (
+              <article className="step-card" key={step.title}>
+                <div className="step-art">
+                  <img src={step.image} alt={step.imageAlt} />
+                </div>
+                <div className="step-copy">
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
