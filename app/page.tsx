@@ -1,69 +1,138 @@
-import Image from "next/image";
+"use client";
+
+import { FormEvent, useState } from "react";
 
 export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [joined, setJoined] = useState(false);
+  const [policyOpen, setPolicyOpen] = useState(false);
+  const [howStep, setHowStep] = useState(0);
+
+  const steps = [
+    {
+      image: "/images/grabd-train.svg",
+      imageAlt: "Illustration of a train",
+      title: "Find your train journey",
+      description: "Choose your train and we’ll show you eligible stations on your route.",
+    },
+    {
+      image: "/images/grabd-meal.svg",
+      imageAlt: "Illustration of a takeaway meal and drink",
+      title: "Choose a restaurant and order your meal",
+      description: "You’ll have a variety of restaurants to choose from inside or near your chosen station.",
+    },
+    {
+      image: "/images/grabd-takeaway-bag.svg",
+      imageAlt: "Illustration of a Grab’d takeaway bag",
+      title: "Collect at your coach door and enjoy!",
+      description: "Your order will be brought right to your coach door. Collect it and enjoy your journey.",
+    },
+  ];
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setJoined(true);
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+    <main className="page-shell">
+      <section className="hero" aria-labelledby="hero-title">
+        <header className="site-header">
+          <a className="brand" href="#top" aria-label="Grab’d home">
+            <img src="/images/grabd-logo.svg" alt="Grab’d" />
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            className={`menu-toggle${menuOpen ? " is-open" : ""}`}
+            type="button"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
           >
-            Documentation
-          </a>
+            <span />
+            <span />
+            <span />
+          </button>
+          {menuOpen && (
+            <nav className="menu-panel" aria-label="Main navigation">
+              <a href="#join" onClick={() => setMenuOpen(false)}>Join the waiting list</a>
+              <a href="#data-policy" onClick={() => { setMenuOpen(false); setPolicyOpen(true); }}>Data policy</a>
+            </nav>
+          )}
+        </header>
+
+        <div className="hero-content" id="top">
+          <div className="copy-block">
+            <p className="eyebrow">Good food. Right on track.</p>
+            <h1 id="hero-title">Hungry on<br className="desktop-break" /> your train journey?</h1>
+            <p className="intro">Order a takeaway directly to your coach door!</p>
+
+            <form className="signup-form" id="join" onSubmit={handleSubmit}>
+              <label className="visually-hidden" htmlFor="email">Email address</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="Enter email address"
+                autoComplete="email"
+                required
+                disabled={joined}
+              />
+              <button type="submit" disabled={joined}>
+                {joined ? "You’re on the list" : <>Join waiting list <span aria-hidden="true">→</span></>}
+              </button>
+              {joined && <p className="form-feedback" role="status">Thanks for your interest. We’ll be in touch!</p>}
+            </form>
+
+            <button className="policy-link" type="button" aria-expanded={policyOpen} onClick={() => setPolicyOpen((open) => !open)}>Read our data policy</button>
+          </div>
+          <div className="artwork" aria-hidden="true">
+            <img src="/images/grabd-two-people-eating.svg" alt="" />
+          </div>
         </div>
-      </main>
-    </div>
+        {policyOpen && <div className="policy-note" id="data-policy" role="status">
+          <span>We’ll only use your email to share Grab’d updates.</span>
+          <button type="button" onClick={() => setPolicyOpen(false)} aria-label="Close data policy">×</button>
+        </div>}
+      </section>
+
+      <section className="how-it-works" aria-labelledby="how-title">
+        <div className="how-inner">
+          <h2 id="how-title">How it works</h2>
+          <div
+            className="progress-track"
+            role="progressbar"
+            aria-label="How it works progress"
+            aria-valuemin={1}
+            aria-valuemax={steps.length}
+            aria-valuenow={howStep + 1}
+          >
+            <span style={{ width: `${((howStep + 1) / steps.length) * 100}%` }} />
+          </div>
+
+          <div className="step-card" aria-live="polite">
+            <div className="step-art">
+              <img src={steps[howStep].image} alt={steps[howStep].imageAlt} />
+            </div>
+            <div className="step-copy">
+              <h3>{steps[howStep].title}</h3>
+              <p>{steps[howStep].description}</p>
+            </div>
+          </div>
+
+          <div className="step-controls">
+            {howStep > 0 && (
+              <button className="step-button back-button" type="button" onClick={() => setHowStep((step) => step - 1)}>
+                Back
+              </button>
+            )}
+            {howStep < steps.length - 1 && (
+              <button className="step-button next-button" type="button" onClick={() => setHowStep((step) => step + 1)}>
+                Next
+              </button>
+            )}
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }
