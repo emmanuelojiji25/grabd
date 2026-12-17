@@ -255,6 +255,80 @@ h1 {
   font-weight: 700;
 }
 .voucher-start:hover { background: #e73819; }
+.voucher-survey {
+  position: absolute;
+  top: clamp(108px, 13vh, 160px);
+  left: 50%;
+  width: min(82%, 560px);
+  transform: translateX(-50%);
+}
+.survey-count {
+  margin: 0;
+  color: var(--grabd-orange);
+  font-size: 24px;
+  font-weight: 700;
+}
+.survey-progress {
+  height: 6px;
+  overflow: hidden;
+  margin-top: 24px;
+  border-radius: 999px;
+  background: #fff0ed;
+}
+.survey-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--grabd-orange);
+  transition: width 240ms ease;
+}
+.voucher-survey h2 {
+  margin: 30px 0 0;
+  color: #080808;
+  font-family: var(--font-jost), Arial, Helvetica, sans-serif;
+  font-size: clamp(30px, 5vw, 42px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.survey-options {
+  display: grid;
+  gap: 18px;
+  margin-top: 62px;
+}
+.survey-options button {
+  width: 100%;
+  min-height: 62px;
+  border: 2px solid #7a2a16;
+  border-radius: 999px;
+  background: #fff;
+  color: #3c1007;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 700;
+  transition: background 150ms ease, color 150ms ease;
+}
+.survey-options button:hover,
+.survey-options button:focus-visible {
+  background: #3c1007;
+  color: #fff;
+}
+.voucher-thanks {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: min(84%, 560px);
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.voucher-thanks img { display: block; width: min(68%, 250px); height: auto; margin: 0 auto 34px; }
+.voucher-thanks h2 {
+  margin: 0;
+  color: #080808;
+  font-family: var(--font-jost), Arial, Helvetica, sans-serif;
+  font-size: clamp(34px, 5vw, 44px);
+  font-weight: 700;
+}
+.voucher-thanks p { margin: 12px 0 0; color: #666; font-size: clamp(18px, 2.5vw, 22px); }
 @keyframes voucher-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes voucher-slide-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
 
@@ -320,7 +394,6 @@ h1 {
   font-family: var(--font-jost), Arial, Helvetica, sans-serif;
   line-height: 1.1;
   text-align: center;
-  text-transform: uppercase;
 }
 
 .steps-list {
@@ -376,6 +449,16 @@ h1 {
   .voucher-intro h2 { max-width: 360px; margin: 0 auto; font-size: clamp(30px, 8vw, 40px); }
   .voucher-intro p { margin-top: 18px; font-size: clamp(16px, 4.4vw, 20px); }
   .voucher-start { bottom: 7.5%; width: 82%; min-height: 66px; }
+  .voucher-survey { top: 13%; width: 82%; }
+  .survey-count { font-size: 22px; }
+  .survey-progress { margin-top: 22px; }
+  .voucher-survey h2 { margin-top: 27px; font-size: clamp(29px, 7.5vw, 38px); line-height: 1.2; }
+  .survey-options { gap: 16px; margin-top: 44px; }
+  .survey-options button { min-height: 58px; font-size: 16px; }
+  .voucher-thanks { top: 48%; width: 86%; }
+  .voucher-thanks img { width: min(68%, 220px); margin-bottom: 28px; }
+  .voucher-thanks h2 { font-size: clamp(34px, 8vw, 42px); }
+  .voucher-thanks p { margin-top: 12px; font-size: 18px; }
   .policy-note { right: 14px; bottom: 14px; left: 14px; justify-content: space-between; font-size: 12px; }
   .how-it-works { min-height: 100svh; padding: 52px 8% 56px; }
   .how-inner h2 { margin-bottom: 48px; font-size: clamp(34px, 9vw, 42px); }

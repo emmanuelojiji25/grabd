@@ -7,6 +7,7 @@ export default function Home() {
   const [joined, setJoined] = useState(false);
   const [policyOpen, setPolicyOpen] = useState(false);
   const [voucherOpen, setVoucherOpen] = useState(false);
+  const [voucherStep, setVoucherStep] = useState(0);
   const steps = [
     {
       image: "/images/grabd-train.svg",
@@ -27,6 +28,20 @@ export default function Home() {
       description: "Your order is delivered to your coach door, ready for you to collect and enjoy.",
     },
   ];
+  const voucherQuestions = [
+    {
+      question: "How often do you travel on trains?",
+      options: ["Daily", "A few times a week", "A few times a month", "A few times a year"],
+    },
+    {
+      question: "What would you most like to order on your journey?",
+      options: ["A hot meal", "A snack", "A drink", "Something sweet"],
+    },
+    {
+      question: "How likely are you to order food to your train?",
+      options: ["Very likely", "Quite likely", "Not sure yet", "Unlikely"],
+    },
+  ];
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -36,7 +51,10 @@ export default function Home() {
   useEffect(() => {
     if (!voucherOpen) return;
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setVoucherOpen(false);
+      if (event.key === "Escape") {
+        setVoucherOpen(false);
+        setVoucherStep(0);
+      }
     };
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", closeOnEscape);
@@ -45,6 +63,11 @@ export default function Home() {
       window.removeEventListener("keydown", closeOnEscape);
     };
   }, [voucherOpen]);
+
+  function closeVoucher() {
+    setVoucherOpen(false);
+    setVoucherStep(0);
+  }
 
   return (
     <main className="page-shell">
@@ -78,7 +101,7 @@ export default function Home() {
               <div className="success-content" role="status" aria-live="polite">
                 <h1 id="hero-title">Seat<br />reserved!</h1>
                 <p className="success-message">We’ll email you as soon as Grab’d is ready.</p>
-                <button className="voucher-button" type="button" onClick={() => setVoucherOpen(true)}>I’d like to win a voucher <span aria-hidden="true">→</span></button>
+                <button className="voucher-button" type="button" onClick={() => { setVoucherStep(0); setVoucherOpen(true); }}>I’d like to win a voucher <span aria-hidden="true">→</span></button>
               </div>
             ) : (
               <>
@@ -115,7 +138,7 @@ export default function Home() {
 
       <section className="how-it-works" aria-labelledby="how-title">
         <div className="how-inner">
-          <h2 id="how-title">HOW IT WORKS</h2>
+          <h2 id="how-title">How It Works</h2>
           <div className="steps-list">
             {steps.map((step) => (
               <article className="step-card" key={step.title}>
@@ -132,14 +155,39 @@ export default function Home() {
         </div>
       </section>
       {voucherOpen && (
-        <div className="voucher-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setVoucherOpen(false); }}>
-          <section className="voucher-panel" role="dialog" aria-modal="true" aria-labelledby="voucher-title" aria-describedby="voucher-description">
-            <button className="voucher-close" type="button" onClick={() => setVoucherOpen(false)} aria-label="Close voucher questions">×</button>
-            <div className="voucher-intro">
-              <h2 id="voucher-title">Hey, just a few questions!</h2>
-              <p id="voucher-description">We want to create the best app experience for you, please answer a few questions for a chance to win a voucher.</p>
-            </div>
-            <button className="voucher-start" type="button">Let’s go</button>
+        <div className="voucher-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeVoucher(); }}>
+          <section className="voucher-panel" role="dialog" aria-modal="true" aria-labelledby="voucher-title">
+            <button className="voucher-close" type="button" onClick={closeVoucher} aria-label="Close voucher questions">×</button>
+            {voucherStep === 0 && (
+              <>
+                <div className="voucher-intro">
+                  <h2 id="voucher-title">Hey, just a few questions!</h2>
+                  <p id="voucher-description">We want to create the best app experience for you, please answer a few questions for a chance to win a voucher.</p>
+                </div>
+                <button className="voucher-start" type="button" onClick={() => setVoucherStep(1)}>Let’s go</button>
+              </>
+            )}
+            {voucherStep >= 1 && voucherStep <= voucherQuestions.length && (
+              <div className="voucher-survey" aria-live="polite">
+                <p className="survey-count">{voucherStep} / {voucherQuestions.length}</p>
+                <div className="survey-progress" role="progressbar" aria-label="Questionnaire progress" aria-valuemin={1} aria-valuemax={voucherQuestions.length} aria-valuenow={voucherStep}>
+                  <span style={{ width: `${(voucherStep / voucherQuestions.length) * 100}%` }} />
+                </div>
+                <h2 id="voucher-title">{voucherQuestions[voucherStep - 1].question}</h2>
+                <div className="survey-options">
+                  {voucherQuestions[voucherStep - 1].options.map((option) => (
+                    <button key={option} type="button" onClick={() => setVoucherStep((step) => step + 1)}>{option}</button>
+                  ))}
+                </div>
+              </div>
+            )}
+            {voucherStep === voucherQuestions.length + 1 && (
+              <div className="voucher-thanks" aria-live="polite">
+                <img src="/images/grabd-high-five.svg" alt="Two people giving a high five" />
+                <h2 id="voucher-title">Thank you!</h2>
+                <p id="voucher-description">We can’t wait to have you on board.</p>
+              </div>
+            )}
           </section>
         </div>
       )}
