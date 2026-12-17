@@ -49,11 +49,14 @@ export default function Home() {
   }
 
   useEffect(() => {
-    if (!voucherOpen) return;
+    if (!voucherOpen && !menuOpen) return;
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setVoucherOpen(false);
-        setVoucherStep(0);
+        if (voucherOpen) {
+          setVoucherOpen(false);
+          setVoucherStep(0);
+        }
+        setMenuOpen(false);
       }
     };
     document.body.style.overflow = "hidden";
@@ -62,7 +65,7 @@ export default function Home() {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", closeOnEscape);
     };
-  }, [voucherOpen]);
+  }, [voucherOpen, menuOpen]);
 
   function closeVoucher() {
     setVoucherOpen(false);
@@ -71,7 +74,7 @@ export default function Home() {
 
   return (
     <main className="page-shell">
-      <section className={`hero${joined ? " is-joined" : ""}`} aria-labelledby="hero-title">
+      <section className={`hero${joined ? " is-joined" : ""}`} id="home" aria-labelledby="hero-title">
         <header className="site-header">
           <a className="brand" href="#top" aria-label="Grab’d home">
             <img src="/images/grabd-logo.svg" alt="Grab’d" />
@@ -87,12 +90,6 @@ export default function Home() {
             <span />
             <span />
           </button>
-          {menuOpen && (
-            <nav className="menu-panel" aria-label="Main navigation">
-              <a href="#join" onClick={() => setMenuOpen(false)}>Join the waiting list</a>
-              <a href="#data-policy" onClick={() => { setMenuOpen(false); setPolicyOpen(true); }}>Data policy</a>
-            </nav>
-          )}
         </header>
 
         <div className="hero-content" id="top">
@@ -136,7 +133,7 @@ export default function Home() {
         </div>}
       </section>
 
-      <section className="how-it-works" aria-labelledby="how-title">
+      <section className="how-it-works" id="how-it-works" aria-labelledby="how-title">
         <div className="how-inner">
           <h2 id="how-title">How It Works</h2>
           <div className="steps-list">
@@ -188,6 +185,17 @@ export default function Home() {
                 <p id="voucher-description">We can’t wait to have you on board.</p>
               </div>
             )}
+          </section>
+        </div>
+      )}
+      {menuOpen && (
+        <div className="menu-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setMenuOpen(false); }}>
+          <section className="menu-panel" role="dialog" aria-modal="true" aria-label="Main menu">
+            <button className="menu-close" type="button" onClick={() => setMenuOpen(false)} aria-label="Close menu">×</button>
+            <nav aria-label="Main navigation">
+              <a href="#home" onClick={(event) => { event.preventDefault(); setMenuOpen(false); window.setTimeout(() => document.getElementById("home")?.scrollIntoView({ behavior: "smooth" }), 0); }}>Home</a>
+              <a href="#how-it-works" onClick={(event) => { event.preventDefault(); setMenuOpen(false); window.setTimeout(() => document.getElementById("how-it-works")?.scrollIntoView({ behavior: "smooth" }), 0); }}>How It Works</a>
+            </nav>
           </section>
         </div>
       )}
