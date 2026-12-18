@@ -8,6 +8,7 @@ export default function Home() {
   const [policyOpen, setPolicyOpen] = useState(false);
   const [voucherOpen, setVoucherOpen] = useState(false);
   const [voucherStep, setVoucherStep] = useState(0);
+  const [openFaq, setOpenFaq] = useState(0);
   const steps = [
     {
       image: "/images/grabd-train.svg",
@@ -41,6 +42,15 @@ export default function Home() {
       question: "How likely are you to order food to your train?",
       options: ["Very likely", "Quite likely", "Not sure yet", "Unlikely"],
     },
+  ];
+  const faqItems = [
+    "What is Grab’d?",
+    "How does Grab’d work?",
+    "What can I order?",
+    "Where is Grab’d available?",
+    "How do I collect my order?",
+    "Can I change or cancel my order?",
+    "Who can I contact for help?",
   ];
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -146,6 +156,25 @@ export default function Home() {
                   <h3>{step.title}</h3>
                   <p>{step.description}</p>
                 </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="faq-section" aria-labelledby="faq-title">
+        <div className="faq-inner">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <p className="faq-intro">Here are some things you may want to know about us</p>
+          <div className="faq-list">
+            {faqItems.map((question, index) => (
+              <article className="faq-item" key={question}>
+                <h3>
+                  <button className="faq-question" type="button" aria-expanded={openFaq === index} aria-controls={`faq-answer-${index}`} onClick={() => setOpenFaq((open) => open === index ? -1 : index)}>
+                    <span>{question}</span>
+                    <span className="faq-chevron" aria-hidden="true" />
+                  </button>
+                </h3>
+                {openFaq === index && <p className="faq-answer" id={`faq-answer-${index}`}>Dummy answer dummy answer dummy answer dummy answer dummy answer dummy answer.</p>}
               </article>
             ))}
           </div>
