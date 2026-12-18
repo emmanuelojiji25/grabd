@@ -180,6 +180,24 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <footer className="contact-footer" aria-labelledby="contact-title">
+        <div className="footer-inner">
+          <h2 id="contact-title">Contact Us</h2>
+          <div className="footer-divider" />
+          <section className="footer-group" aria-labelledby="enquiries-title">
+            <h3 id="enquiries-title">Enquiries</h3>
+            <a href="mailto:info@grabd.com">info@grabd.com</a>
+          </section>
+          <section className="footer-group social-group" aria-labelledby="social-title">
+            <h3 id="social-title">Follow us</h3>
+            <div className="social-placeholders" aria-label="Social links coming soon">
+              <span aria-hidden="true" />
+              <span aria-hidden="true" />
+              <span aria-hidden="true" />
+            </div>
+          </section>
+        </div>
+      </footer>
       {voucherOpen && (
         <div className="voucher-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeVoucher(); }}>
           <section className="voucher-panel" role="dialog" aria-modal="true" aria-labelledby="voucher-title">
