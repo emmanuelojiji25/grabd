@@ -457,8 +457,24 @@ h1 {
 
 .step-art { display: grid; width: 100%; place-items: center; margin-bottom: 10px; }
 .step-art img { display: block; width: min(100%, 205px); height: auto; aspect-ratio: 1; object-fit: contain; }
+.step-card:nth-child(1) .step-art img { animation: train-glide 3.8s ease-in-out infinite; }
+.step-card:nth-child(2) .step-art img { animation: meal-bob 3s ease-in-out infinite; }
+.step-card:nth-child(3) .step-art img { animation: bag-sway 3.4s ease-in-out infinite; }
 .step-copy h3 { max-width: 400px; margin: 0; color: #080808; font-family: var(--font-jost), Arial, Helvetica, sans-serif; font-size: clamp(25px, 2.7vw, 34px); font-weight: 700; line-height: 1.12; }
 .step-copy p { max-width: 360px; margin: 16px auto 0; color: #777; font-size: clamp(16px, 1.7vw, 20px); line-height: 1.28; }
+
+@keyframes train-glide {
+  0%, 100% { transform: translateX(-3px); }
+  50% { transform: translateX(4px); }
+}
+@keyframes meal-bob {
+  0%, 100% { transform: translateY(2px) rotate(-1deg); }
+  50% { transform: translateY(-6px) rotate(1deg); }
+}
+@keyframes bag-sway {
+  0%, 100% { transform: translateY(1px) rotate(1deg); }
+  50% { transform: translateY(-5px) rotate(-1deg); }
+}
 
 .faq-section { background: #fff; padding: clamp(64px, 8vw, 100px) 8% 84px; }
 .faq-inner { width: min(100%, 960px); margin: 0 auto; }
@@ -550,6 +566,7 @@ h1 {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .step-card .step-art img { animation: none !important; }
 }
 
 @media (max-width: 370px) {
